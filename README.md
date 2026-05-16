@@ -36,3 +36,5 @@ Until those are set, submissions are intercepted and show a setup message instea
 ## Domain
 
 `public/CNAME` is set to `www.rheirhome.com`. Keep Wix live until the GitHub Pages build is verified and DNS is pointed at GitHub Pages.
+
+See `docs/WIX_TO_GITHUB_CUTOVER.md` for the launch checklist and DNS cutover runbook.
