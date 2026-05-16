@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import RecipeTemplate from '../../components/RecipeTemplate.astro';
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipes');
+  return recipes.map((recipe) => ({ params: { slug: recipe.data.slug }, props: { recipe } }));
+}
+const { recipe } = Astro.props;
+---
+<RecipeTemplate recipe={recipe} />

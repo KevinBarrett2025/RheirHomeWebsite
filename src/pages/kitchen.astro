@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { kitchenImages } from '../data/images';
+const featured: any[] = [
+  ['Thanksgiving Dinner', kitchenImages[1]],
+  ['Fig + Prosciutto Pizza', kitchenImages[5]],
+  ['Fried Calamari', kitchenImages[4]],
+  ['Pasta Bolognese', kitchenImages[0], '/recipes/pasta-bolognese/'],
+  ['Lobster Bisque', kitchenImages[6]],
+  ['Gnocchi with Brown Butter Sage sauce', kitchenImages[12]],
+  ['Chicken with Apricot Chutney', kitchenImages[8]],
+  ['Eggplant parmesan (V)', kitchenImages[14]],
+  ['Shrimp and Citrus Skewers', kitchenImages[15]],
+  ['Jackrabbit Pizza', kitchenImages[10], '/recipes/jackrabbit-pizza/'],
+  ['Squid ink pasta with shellfish', kitchenImages[16]],
+  ['Mac and Cheese with sausage Crumbles', kitchenImages[17]],
+  ['Open flame sirloin', kitchenImages[18]],
+  ['Baked Brie with Fig + Honey', kitchenImages[2]],
+  ['Broccoli + Cheddar Soup', kitchenImages[3]],
+  ['Fig + Goat cheese Ravioli', kitchenImages[7]],
+  ['Lemon Orzo Chicken Soup', kitchenImages[9]],
+  ['Homemade Bagels', kitchenImages[11]],
+  ['Tuna Crudo with Blueberries', kitchenImages[13]],
+  ['Halibut with Crispy Shallots', kitchenImages[19]],
+  ['Kale Cesar Salad (V)', kitchenImages[20]],
+  ['Savory Biscuits and Gravy', kitchenImages[21]],
+  ['Lemon Poppy Seed Pancakes', kitchenImages[22]],
+  ['Crispy Flounder with Pineapple Salsa', kitchenImages[23]],
+  ['Garlic Rosemary Loaf', kitchenImages[24]],
+];
+---
+<BaseLayout title="Kitchen" description="Recipes, cooking videos, and favorite dishes from the Rheir Kitchen." image={kitchenImages[0].src}>
+  <section class="page-shell">
+    <div class="kicker-line"><h1 class="accent-title">k i t c h e n</h1></div>
+    <div class="gallery gallery-masonry">
+      {featured.map(([title, image, href]) => (
+        <figure>
+          {href ? <a href={href}><img src={image.src} alt={image.alt || title} loading="lazy" /></a> : <img src={image.src} alt={image.alt || title} loading="lazy" />}
+          <figcaption class="small-title" style="font-size:.95rem;text-align:center;margin-top:.7rem">{title}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p style="text-align:center;margin:4rem 0"><a class="cta-button" href="/cooking-videos/">Cook with us &gt;</a></p>
+  </section>
+</BaseLayout>

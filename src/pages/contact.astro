@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+const endpoint = site.forms.formspreeEndpoint || 'REPLACE_FORMSPREE_ENDPOINT';
+---
+<BaseLayout title="Contact" description="Contact Rheir Home to ask a question, book a consultation, or collaborate." hideFooterSignup>
+  <section class="page-shell">
+    <div class="contact-copy">
+      <h1 class="script-title">We want to hear from you</h1>
+      <p>Whether you have questions, feedback, or would like to book a consultation or collaborate with us, we'd love to hear from you! Simply fill out the form below and we will be in touch as soon as possible. Please keep in mind our team is very small and doing many big things. While we will do our best to get back to you in a timely manner, we appreciate your patience.</p>
+    </div>
+    <form class="contact-form" action={endpoint} method="post" data-static-placeholder>
+      <h2 class="small-title">Get in Touch</h2>
+      <div class="form-grid">
+        <label class="field">First name *<input type="text" name="first_name" required /></label>
+        <label class="field">Last name<input type="text" name="last_name" /></label>
+        <label class="field full">Email *<input type="email" name="email" required /></label>
+        <label class="field full">Write a message<textarea name="message" required></textarea></label>
+      </div>
+      <button class="cta-button" type="submit">Send it !</button>
+      <p class="form-status" data-form-status aria-live="polite"></p>
+    </form>
+  </section>
+</BaseLayout>

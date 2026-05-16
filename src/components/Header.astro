@@ -1,0 +1,10 @@
+---
+import { site } from '../data/site';
+const pathname = Astro.url.pathname;
+---
+<header class="site-header">
+  <a href="/" class="brand" aria-label="Rheir Home homepage">R H E I R&nbsp; H O M E</a>
+  <nav class="primary-nav" aria-label="Primary navigation">
+    {site.nav.map((item) => <a href={item.href} class:list={{ active: pathname.startsWith(item.href) }}>{item.label}</a>)}
+  </nav>
+</header>

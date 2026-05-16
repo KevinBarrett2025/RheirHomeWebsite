@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from './Gallery.astro';
+const { title, afterHref, images, canonicalPath } = Astro.props;
+---
+<BaseLayout title={`${title} Before`} description={`Before photos for ${title}.`} image={images[0]?.src} canonicalPath={canonicalPath}>
+  <section class="page-shell">
+    <h1 class="project-title">{title}</h1>
+    <h2 class="small-title" style="text-align:center">Before Photos</h2>
+    <p style="text-align:center"><a class="cta-button" href={afterHref}>‹ to After Photos</a></p>
+    <Gallery images={images} variant="grid" />
+  </section>
+</BaseLayout>

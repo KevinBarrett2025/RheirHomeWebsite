@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+const posts = (await getCollection('posts')).filter((post)=>post.data.category === 'Recipes');
+---
+<BaseLayout title="Cooking videos" description="What we're cooking up in the Rheir Kitchen.">
+  <section class="page-shell simple-page">
+    <h1 class="script-title">What we're cooking up in the Rheir Kitchen</h1>
+    <PostList posts={posts} />
+  </section>
+</BaseLayout>

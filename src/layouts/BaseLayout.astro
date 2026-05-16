@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalPath?: string;
+  hideFooterSignup?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  image = '/images/migrated/6273156178fa.jpg',
+  canonicalPath = Astro.url.pathname,
+  hideFooterSignup = false,
+} = Astro.props;
+const pageTitle = title === site.title ? title : `${title} | Rheir`;
+const canonical = new URL(canonicalPath, Astro.site ?? 'https://www.rheirhome.com').toString();
+const ogImage = new URL(image, Astro.site ?? 'https://www.rheirhome.com').toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+    <meta property="og:site_name" content="Rheir Home" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to Main Content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer hideSignup={hideFooterSignup} />
+    <script is:inline>
+      (() => {
+        const forms = document.querySelectorAll('[data-static-placeholder]');
+        forms.forEach((form) => {
+          form.addEventListener('submit', (event) => {
+            const action = form.getAttribute('action');
+            if (!action || action.includes('REPLACE_')) {
+              event.preventDefault();
+              const status = form.querySelector('[data-form-status]');
+              if (status) status.textContent = 'This form is ready for your provider endpoint. Add the endpoint in the site configuration before launch.';
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

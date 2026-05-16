@@ -1,0 +1,7 @@
+---
+import { getEntry } from 'astro:content';
+import ProjectTemplate from '../components/ProjectTemplate.astro';
+const project = await getEntry('projects', 'irish-cottage');
+if (!project) throw new Error('Missing Irish Cottage content');
+---
+<ProjectTemplate project={project} />

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TeaserCard from '../components/TeaserCard.astro';
+import { interiorImages } from '../data/images';
+---
+<BaseLayout title="Interiors" description="Rheir Home interiors, design projects, and one-of-a-kind spaces." image={interiorImages[1].src}>
+  <section class="page-shell">
+    <div class="index-grid">
+      <TeaserCard href="/interiors/art-haus/" title="Coming soon" eyebrow="Art HAUS" image={interiorImages[0]} />
+      <TeaserCard href="/projects/prc-project/" title="The PRC Project" image={interiorImages[1]} />
+      <TeaserCard href="/projects/highview-house/" title="HighView House" image={interiorImages[2]} />
+      <TeaserCard href="/projects/desert-casita/" title="Desert Casita" image={interiorImages[3]} />
+      <TeaserCard href="/projects/irish-cottage/" title="Irish Cottage" image={interiorImages[4]} />
+    </div>
+  </section>
+</BaseLayout>

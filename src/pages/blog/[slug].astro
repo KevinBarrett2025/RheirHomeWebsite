@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import PostTemplate from '../../components/PostTemplate.astro';
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post, recent: posts.filter((p)=>p.data.slug !== post.data.slug).slice(0,2) } }));
+}
+const { post, recent } = Astro.props;
+---
+<PostTemplate post={post} recent={recent} />

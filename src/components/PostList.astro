@@ -1,0 +1,13 @@
+---
+const { posts } = Astro.props;
+const entries: any[] = posts;
+---
+<div class="post-list">
+  {entries.map((post: any) => (
+    <a class="post-card" href={`/blog/${post.data.slug}/`}>
+      {post.data.heroImage && <img src={post.data.heroImage.src} alt={post.data.heroImage.alt || post.data.title} />}
+      <h2>{post.data.title}</h2>
+      <p>{post.data.excerpt}</p>
+    </a>
+  ))}
+</div>

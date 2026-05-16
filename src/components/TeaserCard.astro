@@ -1,0 +1,11 @@
+---
+interface Props { href: string; title: string; image?: { src: string; alt?: string }; eyebrow?: string; dark?: boolean }
+const { href, title, image, eyebrow, dark = false } = Astro.props;
+---
+<a class:list={['teaser-card', { dark }]} href={href}>
+  {image && <img src={image.src} alt={image.alt || ''} loading="lazy" />}
+  <span class="teaser-overlay">
+    {eyebrow && <span class="teaser-eyebrow">{eyebrow}</span>}
+    <strong>{title}</strong>
+  </span>
+</a>

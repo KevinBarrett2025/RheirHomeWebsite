@@ -1,0 +1,7 @@
+---
+import { getEntry } from 'astro:content';
+import ProjectTemplate from '../components/ProjectTemplate.astro';
+const project = await getEntry('projects', 'prc-project');
+if (!project) throw new Error('Missing PRC project content');
+---
+<ProjectTemplate project={project} />

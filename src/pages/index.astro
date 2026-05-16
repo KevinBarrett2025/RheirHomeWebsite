@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import { homeImages } from '../data/images';
+const hero = homeImages[0];
+const portrait = homeImages[1];
+---
+<BaseLayout title="Home | Rheir | Home Design + Lifestyle" description="Welcome to our Rheir little world: interiors, recipes, wellness practices, rare finds, and stories from Kevin + Rachel." image={hero.src}>
+  <p class="hero-tagline">If it's all the same, it's not Rheir</p>
+  <div class="hero-image"><img src={hero.src} alt="Eclectic black and white living room with a gallery wall" /></div>
+
+  <div class="full-mist">
+    <section class="section">
+      <h1 class="script-title" style="text-align:center">Welcome to our Rheir little world!</h1>
+      <div class="intro-grid">
+        <div class="portrait"><img src={portrait.src} alt="Kevin and Rachel on their wedding day" /></div>
+        <div class="intro-copy">
+          <p>Once up on a time two strangers were standing in the same check out line of a California Home Depot. The loud one got a splinter in her finger and made sure the whole store knew about it. The other intervened. This would forever be the story of how they met - and the explanation of why she continues to be louder than necessary, still.</p>
+          <p>Like our chance meeting that day, our entire story is rare. So, it felt fitting to give our company a name that echoed that very sentiment. Rheir Home specializes in restoring heirlooms that are just as precious and unique as those who keep them. From rebuilding houses to DIY projects, passing along our favorite recipes and health + wellness practices, to repurposing what you've nearly forgotten. We invite you into our world in the hope it inspires you to indulge in what makes your own life a little more Rheir.</p>
+          <p class="signature">Kevin + Rachel</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="black-band" aria-hidden="true"></div>
+
+  <div class="full-mist">
+    <section class="section home-feature">
+      <div>
+        <div class="kicker-line"><h2 class="accent-title">Interiors</h2></div>
+        <img src={homeImages[2].src} alt="Soft neutral interior detail" />
+        <div class="feature-copy">
+          <p>You don't just want a pretty space, you want to feel something whenever you're in it.</p>
+          <a class="cta-button" href="/interiors/">Come feel our vibes</a>
+        </div>
+      </div>
+      <div class="feature-copy">
+        <p>Everything in your home is an expression or story to be shared. That's what makes it special - that's what makes it <strong>RHEIR</strong>.</p>
+        <img src={homeImages[4].src} alt="Collected interior design detail" />
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <h2 class="accent-title" style="text-align:center">Great design doesn't have to be expensive, and just because it's expensive doesn't make it great design.</h2>
+    <Gallery images={[homeImages[5], homeImages[6]]} variant="feature" />
+    <p style="text-align:center; margin-top:2rem"><a class="cta-button" href="/diy/">Show me how you DIY</a></p>
+  </section>
+
+  <div class="full-mist">
+    <section class="section home-feature reverse">
+      <div>
+        <div class="kicker-line"><h2 class="accent-title">Kitchen</h2></div>
+        <Gallery images={[homeImages[8], homeImages[10], homeImages[11]]} variant="grid" />
+      </div>
+      <div class="feature-copy">
+        <img src={homeImages[7].src} alt="Food and table scene" />
+        <h2 class="accent-title">It's better to pay the grocer than the doctor.</h2>
+        <p>You're only as good as the food you fuel yourself with - and it's even better when passed down from the generations before us.</p>
+        <a class="cta-button" href="/kitchen/">See what's on our table</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="quote-banner" style={`background-image:url(${homeImages[12].src})`}><p>Every great story has a little adventure.</p></section>
+
+  <div class="reset-section">
+    <section class="section home-feature">
+      <div class="feature-copy">
+        <div class="kicker-line"><h2 class="accent-title">Reset</h2></div>
+        <p>Sometimes,<br />in order to keep going,<br />you must first stop and</p>
+        <h2 class="small-title">take a break</h2>
+        <a class="cta-button" href="/health-wellness/">I want to get re-centered</a>
+      </div>
+      <img src={homeImages[15].src} alt="Meditative wellness still life" />
+    </section>
+  </div>
+
+  <div class="full-mist">
+    <section class="section home-feature">
+      <div class="feature-copy">
+        <img class="polaroid" src={homeImages[12].src} alt="Rare find detail" />
+        <p>For me, it's all about the hunt for that one piece no one else has - that <strong>RHEIR</strong> find that fills your heart and captures your soul.</p>
+        <a class="cta-button" href="/fashion-finds/">Take me to your treasures</a>
+      </div>
+      <div>
+        <h2 class="accent-title" style="text-align:center">Fashion+Finds</h2>
+        <img src={homeImages[15].src} alt="Rock and Roll Cottage Witch collage" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

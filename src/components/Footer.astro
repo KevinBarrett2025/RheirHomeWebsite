@@ -1,0 +1,38 @@
+---
+import { site } from '../data/site';
+interface Props { hideSignup?: boolean }
+const { hideSignup = false } = Astro.props;
+const mailerLite = site.forms.mailerLiteAction || 'REPLACE_MAILERLITE_ACTION';
+---
+<footer class="site-footer">
+  <section class="follow" aria-labelledby="follow-title">
+    <h2 id="follow-title" class="block-title">Follow us</h2>
+    <div class="social-links">
+      <a href="https://www.instagram.com/rheirhome/" aria-label="Rheir Home on Instagram">◎</a>
+      <a href="https://www.youtube.com/@Rheir" aria-label="Rheir on YouTube">▶</a>
+    </div>
+  </section>
+
+  <form class="search-form" action="/search/" method="get" role="search">
+    <label class="sr-only" for="site-search">Search our site</label>
+    <input id="site-search" name="q" type="search" placeholder="Search our site" />
+  </form>
+
+  {!hideSignup && (
+    <section class="mailing-list" aria-labelledby="mailing-title">
+      <h2 id="mailing-title" class="small-title">Join our mailing list</h2>
+      <form action={mailerLite} method="post" data-static-placeholder class="signup-form">
+        <label for="signup-email">Email *</label>
+        <div class="inline-form-row">
+          <input id="signup-email" type="email" name="email" required />
+          <button type="submit" class="outline-button">Sign me up!</button>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" name="consent" required /> I want to know whenever new content has been added to the site.</label>
+        <p class="form-status" data-form-status aria-live="polite"></p>
+      </form>
+    </section>
+  )}
+
+  <a class="footer-contact" href="/contact/">Contact Us</a>
+  <p class="copyright">© 2026 by RheirHome</p>
+</footer>

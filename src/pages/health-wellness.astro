@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TeaserCard from '../components/TeaserCard.astro';
+import { wellnessImages } from '../data/images';
+const posts = (await getCollection('posts')).filter((post)=>post.data.category === 'Health + Wellness').sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<BaseLayout title="Health + Wellness" description="Our favorite spiritual and meditative practices, tools, and insights." image={wellnessImages[1].src}>
+  <section class="page-shell simple-page">
+    <h1 class="script-title">Our favorite spiritual and meditative practices, tools, and insights</h1>
+    <div class="index-grid" style="margin-top:3rem">
+      {posts.map((post) => <TeaserCard href={`/blog/${post.data.slug}/`} title={post.data.title} image={post.data.heroImage} dark />)}
+    </div>
+  </section>
+</BaseLayout>

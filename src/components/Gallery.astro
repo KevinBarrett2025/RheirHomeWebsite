@@ -1,0 +1,12 @@
+---
+interface ImageItem { src: string; alt?: string }
+interface Props { images: readonly ImageItem[]; variant?: 'masonry' | 'grid' | 'project' | 'feature' }
+const { images, variant = 'grid' } = Astro.props;
+---
+<div class:list={['gallery', `gallery-${variant}`]}>
+  {images.map((image, index) => (
+    <figure>
+      <img src={image.src} alt={image.alt || ''} loading={index < 3 ? 'eager' : 'lazy'} />
+    </figure>
+  ))}
+</div>

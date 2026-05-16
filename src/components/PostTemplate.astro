@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YoutubeEmbed from './YoutubeEmbed.astro';
+import { render } from 'astro:content';
+const { post, recent = [] } = Astro.props;
+const p: any = post.data;
+const recentPosts: any[] = recent;
+const { Content } = await render(post);
+const date = p.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<BaseLayout title={p.title} description={p.excerpt} image={p.heroImage?.src ?? '/images/migrated/6273156178fa.jpg'} canonicalPath={`/blog/${p.slug}/`}>
+  <article class="article-shell">
+    <div class="article-card">
+      <p class="article-date">{date}</p>
+      <h1 class="post-title">{p.title}</h1>
+      {p.heroImage && <img class="hero" src={p.heroImage.src} alt={p.heroImage.alt || p.title} />}
+      {p.videoIds.map((id: string) => <YoutubeEmbed id={id} title={p.title} />)}
+      <div class="prose"><Content /></div>
+      <div class="tag-list">
+        {p.tags.map((tag: string) => <a href={`/blog/tags/${tag.toLowerCase().replaceAll(' + ', '-').replaceAll(' ', '-')}/`}>{tag}</a>)}
+      </div>
+      <p style="margin-top:2rem"><a href={`/blog/categories/${p.category.toLowerCase().replaceAll(' + ', '-').replaceAll(' ', '-')}/`}>{p.category}</a></p>
+    </div>
+  </article>
+  {recentPosts.length > 0 && (
+    <section class="page-shell">
+      <h2>Recent Posts</h2>
+      <div class="post-list">
+        {recentPosts.map((entry: any) => (
+          <a class="post-card" href={`/blog/${entry.data.slug}/`}>
+            {entry.data.heroImage && <img src={entry.data.heroImage.src} alt={entry.data.heroImage.alt || entry.data.title} />}
+            <h2>{entry.data.title}</h2>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

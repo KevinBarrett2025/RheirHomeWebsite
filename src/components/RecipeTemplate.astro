@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const { recipe } = Astro.props;
+const r: any = recipe.data;
+---
+<BaseLayout title={r.title} description={r.summary} image={r.heroImage.src} canonicalPath={`/recipes/${r.slug}/`}>
+  <article class="recipe-shell">
+    <div class="recipe-hero">
+      <div>
+        <h1 class="recipe-title">{r.title}</h1>
+        <p>{r.summary}</p>
+      </div>
+      <div>
+        <img src={r.heroImage.src} alt={r.heroImage.alt || r.title} />
+        {r.secondaryImage && <img src={r.secondaryImage.src} alt={r.secondaryImage.alt || ''} style="margin-top:1rem" />}
+      </div>
+    </div>
+
+    <section class="recipe-section">
+      <h2>Ingredients</h2>
+      <div class="recipe-columns">
+        {r.ingredients.map((group: any) => (
+          <div class="list-card">
+            <h3>{group.title}</h3>
+            <ul>{group.items.map((item: string) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="recipe-section">
+      <h2>Directions</h2>
+      {r.steps.map((group: any) => (
+        <div class="list-card" style="margin-bottom:1.5rem">
+          <h3>{group.title}</h3>
+          <ol>{group.items.map((item: string) => <li>{item}</li>)}</ol>
+        </div>
+      ))}
+    </section>
+
+    {r.relatedPosts.length > 0 && <p><a class="cta-button" href={`/blog/${r.relatedPosts[0]}/`}>Make it with us in the Rheir Kitchen</a></p>}
+  </article>
+</BaseLayout>

@@ -1,0 +1,7 @@
+---
+import { getEntry } from 'astro:content';
+import RecipeTemplate from '../components/RecipeTemplate.astro';
+const recipe = await getEntry('recipes', 'pasta-bolognese');
+if (!recipe) throw new Error('Missing Pasta Bolognese content');
+---
+<RecipeTemplate recipe={recipe} />

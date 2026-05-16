@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+const posts = await getCollection('posts');
+const recipes = await getCollection('recipes');
+const projects = await getCollection('projects');
+const index = [
+  { title: 'Home', url: '/', type: 'Page', text: 'Rheir Home interiors kitchen family health wellness lifestyle design recipes' },
+  { title: 'Interiors', url: '/interiors/', type: 'Page', text: 'interiors design projects art haus PRC HighView Desert Casita Irish Cottage' },
+  { title: 'Kitchen', url: '/kitchen/', type: 'Page', text: 'kitchen recipes cooking videos bolognese pizza dinner' },
+  { title: 'Family', url: '/family/', type: 'Page', text: 'family adventures story Hawaii videos' },
+  { title: 'Health + Wellness', url: '/health-wellness/', type: 'Page', text: 'health wellness spiritual meditative practices tools insights' },
+  ...projects.map((p)=>({ title:p.data.title, url:`/projects/${p.data.slug}/`, type:'Project', text:`${p.data.title} ${p.data.location} ${p.data.summary}` })),
+  ...recipes.map((r)=>({ title:r.data.title, url:`/recipes/${r.data.slug}/`, type:'Recipe', text:`${r.data.title} ${r.data.summary} ${r.data.ingredients.flatMap((g)=>g.items).join(' ')}` })),
+  ...posts.map((p)=>({ title:p.data.title, url:`/blog/${p.data.slug}/`, type:p.data.category, text:`${p.data.title} ${p.data.excerpt} ${p.data.tags.join(' ')}` })),
+];
+---
+<BaseLayout title="Search" description="Search the Rheir Home site.">
+  <section class="page-shell">
+    <h1 class="small-title">Search our site</h1>
+    <form class="search-form" action="/search/" method="get" role="search">
+      <label class="sr-only" for="search-page-input">Search our site</label>
+      <input id="search-page-input" name="q" type="search" placeholder="Search our site" />
+    </form>
+    <div class="search-results" id="search-results"></div>
+  </section>
+  <script is:inline define:vars={{ index }}>
+    const params = new URLSearchParams(window.location.search);
+    const query = (params.get('q') || '').trim().toLowerCase();
+    const input = document.getElementById('search-page-input');
+    const results = document.getElementById('search-results');
+    if (input) input.value = query;
+    const render = (items) => {
+      if (!results) return;
+      if (!query) {
+        results.innerHTML = '<p>Type a word or phrase to search Rheir Home.</p>';
+        return;
+      }
+      if (!items.length) {
+        results.innerHTML = '<p>No results found. Try a broader search.</p>';
+        return;
+      }
+      results.innerHTML = items.map((item) => `<article class="search-result"><p>${item.type}</p><h2><a href="${item.url}">${item.title}</a></h2></article>`).join('');
+    };
+    render(index.filter((item) => `${item.title} ${item.text}`.toLowerCase().includes(query)));
+  </script>
+</BaseLayout>

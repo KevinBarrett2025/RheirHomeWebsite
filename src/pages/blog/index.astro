@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+const posts = (await getCollection('posts')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<BaseLayout title="Blog" description="Recipes, wellness reflections, and Rheir Home stories.">
+  <section class="page-shell">
+    <h1 class="small-title">Blog</h1>
+    <PostList posts={posts} />
+  </section>
+</BaseLayout>

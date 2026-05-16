@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from './Gallery.astro';
+const { project } = Astro.props;
+const p = project.data;
+---
+<BaseLayout title={p.title} description={p.summary} image={p.heroImage.src} canonicalPath={`/projects/${p.slug}/`}>
+  <article class="page-shell">
+    <h1 class="project-title">{p.title}</h1>
+    <div class="project-hero-card">
+      <img src={p.heroImage.src} alt={p.heroImage.alt || p.title} />
+      <div class="project-summary">
+        <h2>{p.title}</h2>
+        <p class="location">{p.location}</p>
+        <p>{p.summary}</p>
+        {p.beforeRoute && <p><a class="cta-button" href={p.beforeRoute}>See Before Photos</a></p>}
+      </div>
+    </div>
+    <nav class="project-nav" aria-label="Project navigation">
+      {p.prev ? <a href={`/projects/${p.prev}/`}>‹ {p.prev.replaceAll('-', ' ')}</a> : <span></span>}
+      {p.next ? <a href={`/projects/${p.next}/`}>{p.next.replaceAll('-', ' ')} ›</a> : <span></span>}
+    </nav>
+    <Gallery images={p.gallery.slice(1)} variant="project" />
+  </article>
+</BaseLayout>
